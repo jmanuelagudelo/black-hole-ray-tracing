@@ -1,0 +1,15 @@
+# Core numerical / scientific stack
+numpy==2.4.4
+scipy==1.17.1
+
+# Plotting
+matplotlib==3.10.8
+plotly==6.7.0
+
+# Progress bars for the ray-shooting loop
+tqdm==4.67.1
+
+# --- Dev / packaging (uncomment as the project matures) ---
+# pytest==8.3.4          # for tests/
+# jupyterlab==4.3.4        # for notebooks/
+# nbconvert==7.16.5        # for exporting notebooks to docs/paper assets
