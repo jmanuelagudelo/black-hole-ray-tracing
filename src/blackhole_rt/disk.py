@@ -11,12 +11,7 @@ Inclination convention
 astronomy: ``inc_deg=0`` is face-on (disk normal pointing at the
 observer along x), and ``inc_deg=90`` is edge-on. This matches how
 inclination is reported for accretion disks and in EHT-style imaging
-papers. The angle is passed directly to
-``Rotation.from_euler('y', inc_deg, degrees=True)`` with no
-complement — earlier exploratory code in this project used a
-``90 - inc_deg`` complement, which silently swapped the meaning of
-"inclination"; that convention has been dropped here in favor of the
-more intuitive, standard one.
+papers.
 """
 from __future__ import annotations
 

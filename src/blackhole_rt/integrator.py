@@ -1,12 +1,4 @@
 """Light-ray integration under the eikonal approximation.
-
-Consolidates logic that appeared twice in the original notebook: once
-as free functions, and again duplicated almost verbatim as methods of
-the ``BlackHoleSimulation`` class. Event functions are built by a
-factory (``make_events``) rather than closing over module-level
-globals, so a single set of functions can be reused safely across
-multiple simulation configurations (different ``A``, bounds, etc.)
-without cross-talk.
 """
 from __future__ import annotations
 

@@ -20,15 +20,6 @@ def sample_uniform_disk(
 ) -> tuple[np.ndarray, np.ndarray]:
     """Sample ``n`` points uniformly (by area) on an annulus/disk.
 
-    Setting ``r_inner=0`` (the default) samples a full disk, which is
-    what the notebook uses for initial ray positions. Setting
-    ``r_inner > 0`` samples an annulus, which is what the notebook
-    uses for the accretion disk.
-
-    Derivation: for a uniform area density, the CDF of the radius is
-    ``F(r) = (r^2 - r_inner^2) / (r_outer^2 - r_inner^2)``. Inverting
-    gives ``r = sqrt((r_outer^2 - r_inner^2) * u + r_inner^2)``.
-
     Parameters
     ----------
     n : number of points to sample.
@@ -54,17 +45,7 @@ def sample_uniform_disk(
 def polar_to_cartesian_yz(
     r: np.ndarray, theta: np.ndarray, plane: str = "yz"
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Convert polar (r, theta) samples into 3D Cartesian coordinates.
-
-    The notebook places initial ray positions and disk points in the
-    y-z plane (observer plane / disk plane before inclination), with
-    the third axis held at zero. ``plane`` selects which two axes
-    carry the polar coordinates; the remaining axis is zero.
-
-    Returns
-    -------
-    (x, y, z) arrays, each shape matching ``r``.
-    """
+    
     a = r * np.cos(theta)
     b = r * np.sin(theta)
     zero = np.zeros_like(r)

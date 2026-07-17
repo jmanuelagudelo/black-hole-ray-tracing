@@ -8,11 +8,6 @@ leading-order bending of light near a compact mass, rather than
 integrating the full null-geodesic equations of the Schwarzschild
 metric directly.
 
-If this project is later extended to full geodesic ray tracing (or a
-Kerr metric), this is the only module that needs to change —
-``integrator.py`` only depends on the ``(n, n_x, n_y)`` interface
-below, not on how it's computed.
-
 Regime of validity: this is a near-field correction to the leading
 1/r refractive index, not an exact solution of the Schwarzschild null
 geodesic equation. It has not yet been validated here against the

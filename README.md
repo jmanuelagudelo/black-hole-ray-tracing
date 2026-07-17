@@ -1,9 +1,8 @@
-# black-hole-ray-tracing# Black Hole Ray Tracing: Monte Carlo Synthesis of a Gravitational Lensing Silhouette
+# Black Hole Ray Tracing: Monte Carlo Synthesis of a Gravitational Lensing Silhouette
 
 <p align="center">
-  <img src="images/banner_placeholder.png" alt="Black hole silhouette at multiple inclinations" width="800">
+  <img src="images/banner_bh.png" alt="Black hole silhouette at multiple inclinations" width="800">
   <br>
-  <em>Placeholder — replace with a composite of the 20°/45°/70° silhouette renders once regenerated from <code>src/</code>.</em>
 </p>
 
 <p align="center">
@@ -12,7 +11,7 @@
   <img src="https://img.shields.io/badge/status-active-brightgreen.svg" alt="Status: active">
 </p>
 
-A from-scratch Monte Carlo ray tracer that synthesizes the observed silhouette of a black hole surrounded by a thin, inclined accretion disk, using the eikonal (refractive-index) approximation to gravitational light bending. Originally developed for the *Astrofísica Moderna* course at Universidad de Antioquia, and reorganized here as a reproducible open-source project.
+A from-scratch Monte Carlo ray tracer that synthesizes the observed silhouette of a black hole surrounded by a thin, inclined accretion disk, using the eikonal (refractive-index) approximation to gravitational light bending. Originally developed for the *Modern Astrophysics* course at Universidad de Antioquia, and reorganized here as a reproducible open-source project.
 
 ---
 
@@ -20,7 +19,7 @@ A from-scratch Monte Carlo ray tracer that synthesizes the observed silhouette o
 
 The 2019 and 2022 Event Horizon Telescope images of M87\* and Sgr A\* turned the "shadow" of a black hole from a theoretical prediction into an observed feature. That shadow is not a picture of the event horizon itself, but the imprint of strong gravitational lensing on the light emitted by a surrounding accretion flow: photons passing close to the black hole are bent, some fall in, and the boundary between capture and escape traces a sharp silhouette against the disk's glow.
 
-This project reproduces that phenomenon numerically, at a level of physical approximation appropriate for an undergraduate computational astrophysics exercise: instead of integrating the full geodesic equations of the Schwarzschild metric, light propagation is modeled using an **eikonal approximation**, in which curved spacetime is replaced by a flat medium with a spatially varying refractive index that reproduces the leading-order bending of light near a compact mass. This lets the problem be posed and solved as a standard ODE initial-value problem, while still capturing the qualitative (and much of the quantitative) behavior of photon capture and lensing.
+This project reproduces that phenomenon numerically, where instead of integrating the full geodesic equations of the Schwarzschild metric, light propagation is modeled using an **eikonal approximation**, in which curved spacetime is replaced by a flat medium with a spatially varying refractive index that reproduces the leading-order bending of light near a compact mass. This lets the problem be posed and solved as a standard ODE initial-value problem, while still capturing the qualitative (and much of the quantitative) behavior of photon capture and lensing.
 
 ## Features
 
@@ -37,12 +36,10 @@ This project reproduces that phenomenon numerically, at a level of physical appr
 **Eikonal approximation to light bending.** In the geometric-optics limit, light rays in a medium of refractive index `n(r)` obey the same equations as light rays in a curved spacetime whose metric produces an equivalent bending. Near a point mass, this project uses:
 
 ```
-n(r) = 1 / (1 − A/r),      r = √(x² + y²)
+n(r) = 1 / (1 − A/r),      r = sqrt(x^2 + y^2)
 ```
 
-where `A` is the gravitational radius of the black hole (in geometrized units, `A = 2GM/c²`, i.e. the Schwarzschild radius). The index diverges at `r = A`, marking the horizon. Ray trajectories are then obtained by integrating the eikonal flow equations for the state vector `(x, y, vₓ, v_y)`, with the local ray curvature sourced by the gradient of `n(r)`.
-
-*(Documentation to expand: an explicit derivation connecting this refractive-index formulation to the null-geodesic equation of the Schwarzschild metric, and a discussion of the approximation's regime of validity relative to full general-relativistic ray tracing, belongs here — see `paper/paper.md` §3.)*
+where `A` is the gravitational radius of the black hole (in geometrized units, `A = 2GM/c^2`, i.e. the Schwarzschild radius). The index diverges at `r = A`, marking the horizon. Ray trajectories are then obtained by integrating the eikonal flow equations for the state vector `(x, y, vₓ, v_y)`, with the local ray curvature sourced by the gradient of `n(r)`.
 
 **Accretion disk model.** The disk is treated as a geometrically thin, optically thick annulus (`R_in` to `R_out`) with photons/emission points sampled uniformly in area, then inclined by an angle `i` about a fixed axis via a rigid rotation. No relativistic Doppler beaming or gravitational redshift is currently modeled — intersection radius alone is used as a coloring proxy.
 
@@ -71,10 +68,9 @@ blackhole-raytracing/
 │   ├── simulation.py      # BlackHoleSimulation orchestrator class
 │   └── visualization.py   # Plotting (matplotlib + plotly)
 ├── notebooks/              # Narrative, explanatory notebook(s)
-├── docs/                    # Future rendered documentation site
-├── paper/                   # Short scientific report (paper.md, references.bib)
-├── images/                  # Static figures for README/paper
-├── animations/              # Inclination sweeps, ray-bending animations
+├── docs/                    # Eendered documentation site
+├── paper/                   # report 
+├── images/                  # Static figures
 ├── results/                 # Saved simulation outputs (arrays, silhouette images)
 └── tests/                   # Unit tests for sampling, metrics, integration
 ```
@@ -123,16 +119,14 @@ from blackhole_rt.integrator import shoot_single_ray
 trajectory = shoot_single_ray(y0=35.0, A=10.0)
 ```
 
-*(API above reflects the target post-refactor interface; see `src/blackhole_rt/` docstrings once modules are generated.)*
-
 ## Results
 
 <p align="center">
-  <img src="images/silhouette_inc20_placeholder.png" width="260">
-  <img src="images/silhouette_inc45_placeholder.png" width="260">
-  <img src="images/silhouette_inc70_placeholder.png" width="260">
+  <img src="images/silhouette_inc20.png" width="260">
+  <img src="images/silhouette_inc45.png" width="260">
+  <img src="images/silhouette_inc70.png" width="260">
 </p>
-<p align="center"><em>Simulated black hole silhouettes for accretion-disk inclinations of 20°, 45°, and 70° (N = 10,000 rays each). Placeholders — replace with regenerated figures.</em></p>
+<p align="center"><em>Simulated black hole silhouettes for accretion-disk inclinations of 20°, 45°, and 70° (N = 15,000 rays each).</em></p>
 
 At the current fiducial parameters (`A = 10`, `R_in = 15`, `R_out = 50`), a substantial fraction of rays are captured by the horizon or intersect the disk within the integration domain; see `results/` for per-run hit statistics once logged.
 
@@ -144,7 +138,6 @@ At the current fiducial parameters (`A = 10`, `R_in = 15`, `R_out = 50`), a subs
 - Vectorize or parallelize the ray-shooting loop (currently one `solve_ivp` call per ray).
 - Extend to a Kerr (spinning) black hole metric.
 - Produce inclination-sweep and ray-bending animations for `animations/`.
-- Add unit tests validating sampling uniformity, refractive-index sign/divergence behavior, and event-triggered integration termination.
 
 ## References
 
@@ -152,7 +145,6 @@ At the current fiducial parameters (`A = 10`, `R_in = 15`, `R_out = 50`), a subs
 - Chandrasekhar, S., *The Mathematical Theory of Black Holes*, Oxford University Press, 1983.
 - Documentation for `scipy.integrate.solve_ivp` and `scipy.spatial.cKDTree`, SciPy Project.
 
-*(Full derivation references for the eikonal/refractive-index formulation of gravitational lensing to be added — see `paper/references.bib`.)*
 
 ## License
 

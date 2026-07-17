@@ -3,15 +3,13 @@
 ``BlackHoleSimulation`` composes the pipeline modules in order and
 holds per-run state. It deliberately contains no physics or geometry
 logic of its own — everything here delegates to ``sampling``,
-``integrator``, ``geometry``, ``disk``, and ``intersections``. This
-is the fix for the original notebook's ``BlackHoleSimulation`` class,
-which re-implemented ``refindex``, ``flow_deriv``, the termination
-events, and the rotation matrix as methods, duplicating the
-free-function versions defined earlier in the same notebook.
+``integrator``, ``geometry``, ``disk``, and ``intersections``
+
 
 Inclination uses the face-on convention throughout: ``inc_deg=0`` is
 face-on, ``inc_deg=90`` is edge-on. See ``disk.py`` for details.
 """
+
 from __future__ import annotations
 
 import numpy as np

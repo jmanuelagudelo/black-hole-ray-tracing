@@ -1,9 +1,4 @@
 """Plotting functions.
-
-Pure consumers of already-computed data — no physics or geometry is
-computed here. Kept separate from the pipeline modules so figures can
-be regenerated or restyled without re-running the (comparatively
-expensive) ray-shooting step.
 """
 from __future__ import annotations
 
